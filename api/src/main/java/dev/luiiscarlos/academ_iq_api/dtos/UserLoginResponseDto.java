@@ -17,8 +17,14 @@ public class UserLoginResponseDto {
 
     private String lastname;
 
+    private String phone;
+
+    private String birthdate;
+
     private String accessToken;
 
     private String refreshToken;
+
+    private String refreshTokenExpiresAt;
 
 }
