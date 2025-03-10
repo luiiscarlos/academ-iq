@@ -3,6 +3,7 @@ package dev.luiiscarlos.academ_iq_api.models;
 import java.time.Instant;
 
 import org.springframework.lang.NonNull;
+import org.springframework.lang.Nullable;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -40,9 +41,11 @@ public class RefreshToken {
     private User user;
 
     @NonNull
+    @Column(name = "expires_at")
     private Instant expiresAt;
 
     @NonNull
+    @Column(name = "created_at")
     private Instant createdAt;
 
 }
