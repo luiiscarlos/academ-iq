@@ -8,7 +8,7 @@ public class StorageFileNotFoundException extends BaseException {
     @Serial
     private static final long serialVersionUID = UUID.randomUUID().getMostSignificantBits();
 
-    private static final String MESSAGE = "Storage file not found";
+    private static final String MESSAGE = "File not found";
 
     public StorageFileNotFoundException() {
         super(MESSAGE);
