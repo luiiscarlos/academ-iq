@@ -1,10 +1,14 @@
 package dev.luiiscarlos.academ_iq_api.models;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
 
 import org.springframework.lang.NonNull;
+import org.springframework.lang.Nullable;
+
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonFormat.Shape;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -39,6 +43,9 @@ public class Course {
     private String description;
 
     @NonNull
+    private String author;
+
+    @NonNull
     @Column(name = "thumbnail_url")
     private String thumbnailUrl;
 
@@ -54,14 +61,18 @@ public class Course {
     private Level level;
 
     @NonNull
+    @JsonFormat(shape = Shape.STRING, pattern = "HH:mm:ss")
     private LocalTime duration;
 
-    @NonNull
-    @Column(name = "uploaded_at")
-    private LocalDate uploadedAt;
+    @Nullable
+    @Builder.Default
+    @Column(name = "created_at")
+    @JsonFormat(shape = Shape.STRING, pattern = "dd/MM/yyyy HH:mm:ss")
+    private LocalDateTime createdAt = LocalDateTime.now();
 
-    @NonNull
+    @Nullable
+    @Builder.Default
     @OneToMany(mappedBy = "course")
-    private List<UserCourse> users;
+    private List<Enrollment> enrollments = List.of();
 
 }
