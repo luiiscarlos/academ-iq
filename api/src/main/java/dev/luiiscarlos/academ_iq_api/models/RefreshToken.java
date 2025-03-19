@@ -1,6 +1,5 @@
 package dev.luiiscarlos.academ_iq_api.models;
 
-import java.time.Instant;
 import java.time.LocalDateTime;
 
 import org.springframework.lang.NonNull;
@@ -47,7 +46,7 @@ public class RefreshToken {
 
     @NonNull
     @Column(name = "expires_at")
-    private Instant expiresAt;
+    private LocalDateTime expiresAt;
 
     @Nullable
     @Builder.Default
