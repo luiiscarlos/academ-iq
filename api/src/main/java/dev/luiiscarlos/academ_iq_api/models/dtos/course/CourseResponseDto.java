@@ -7,9 +7,9 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonFormat.Shape;
 
-import dev.luiiscarlos.academ_iq_api.models.Category;
 import dev.luiiscarlos.academ_iq_api.models.dtos.rating.ReviewResponseDto;
 import dev.luiiscarlos.academ_iq_api.models.dtos.section.SectionResponseDto;
+
 import lombok.Builder;
 import lombok.Data;
 
@@ -29,13 +29,13 @@ public class CourseResponseDto {
 
     private String thumbnail;
 
-    private Category category;
+    private CourseCategoryResponseDto category;
 
     private String level;
 
-    private Double averageRating;
+    private Double rating;
 
-    private List<ReviewResponseDto> ratings;
+    private List<ReviewResponseDto> reviews;
 
     @JsonFormat(shape = Shape.STRING, pattern = "HH:mm:ss")
     private LocalTime duration;
