@@ -1,7 +1,29 @@
-{"properties": [
-  {
-    "name": "storage.root-location",
-    "type": "java.lang.String",
-    "description": "This is the storage root location for the storage"
-  }
-]}
+{
+  "properties": [
+    {
+      "name": "cloudinary.name",
+      "type": "java.lang.String",
+      "description": "The cloud name from your Cloudinary account used for identifying your cloud storage space. Found in your Cloudinary dashboard"
+    },
+    {
+      "name": "cloudinary.key",
+      "type": "java.lang.String",
+      "description": "The API Key from your Cloudinary account used for authentication. Found in your Cloudinary dashboard under Account Details"
+    },
+    {
+      "name": "cloudinary.secret",
+      "type": "java.lang.String",
+      "description": "The API Secret from your Cloudinary account used for request signing. Found in your Cloudinary dashboard under Account Details"
+    },
+    {
+      "name": "stripe.secret",
+      "type": "java.lang.String",
+      "description": "The Secret Key from your Stripe account used for API authentication. Found in your Stripe dashboard under Developers > API keys"
+    },
+    {
+      "name": "rsa.key.paths",
+      "type": "java.lang.String",
+      "description": "Path to the RSA public/private key pair files used for JWT signing and verification. Format should be: 'private-key.pem,public-key.pem' relative to resources/keys directory"
+    }
+  ]
+}
